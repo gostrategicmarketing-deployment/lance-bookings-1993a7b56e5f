@@ -58,7 +58,13 @@ def tax_scholarship_counts(key, wanted, tz):
     # then bucket by creationDate in Mountain time. toDate carries the current time so the
     # request differs every run: Hyros caches an identical query for ~4 minutes.
     from_d = (first - timedelta(days=1)).strftime("%Y-%m-%dT00:00:00")
-    to_d = (datetime.now(tz) + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S")
+    # Hyros rejects a toDate in a future month (HTTP 400, first hit 2026-11-30), so on the
+    # last day of a month cap it at that day's 23:MM:SS, keeping minute/second varying per run.
+    now = datetime.now(tz)
+    to_dt = now + timedelta(days=1)
+    if to_dt.month != now.month:
+        to_dt = now.replace(hour=23)
+    to_d = to_dt.strftime("%Y-%m-%dT%H:%M:%S")
     calls, page = {}, None
     while True:
         p = {"fromDate": from_d, "toDate": to_d, "pageSize": 250}
