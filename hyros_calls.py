@@ -51,7 +51,11 @@ def _platform(src):
 
 
 def tax_scholarship_counts(key, wanted, tz):
-    """{day: {meta_calls, all_calls, by_platform, by_state}} for each day in `wanted`."""
+    """{day: {meta_calls, all_calls, by_platform, by_state, by_ad}} for each day in `wanted`.
+
+    by_ad (added 2026-12-01 for the dashboard's per-URL tracker) = Meta-attributed calls per
+    last-click Meta ad id (lastSource.sourceLinkAd.adSourceId). Ad ids only, no lead data.
+    """
     days = sorted(wanted)
     first = datetime.fromisoformat(days[0]).replace(tzinfo=tz)
     # Query a day wider on each side (Hyros reads the window in the account's own zone),
@@ -78,7 +82,7 @@ def tax_scholarship_counts(key, wanted, tz):
         if not page or not rows:
             break
 
-    out = {d: {"meta_calls": 0, "all_calls": 0, "by_platform": Counter(), "by_state": Counter()} for d in days}
+    out = {d: {"meta_calls": 0, "all_calls": 0, "by_platform": Counter(), "by_state": Counter(), "by_ad": Counter()} for d in days}
     for c in calls.values():
         if not (c.get("name") or "").lower().startswith(CALL_NAME_PREFIX):
             continue
@@ -92,4 +96,6 @@ def tax_scholarship_counts(key, wanted, tz):
         b["by_state"][c.get("state") or "unknown"] += 1
         if plat == "FACEBOOK":
             b["meta_calls"] += 1
+            ad = str(((c.get("lastSource") or {}).get("sourceLinkAd") or {}).get("adSourceId") or "unknown")
+            b["by_ad"][ad] += 1
     return {d: {k: (dict(v) if isinstance(v, Counter) else v) for k, v in b.items()} for d, b in out.items()}

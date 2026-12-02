@@ -216,8 +216,10 @@ def main():
         try:
             from hyros_calls import tax_scholarship_counts
             payload["hyros"] = {
-                "definition": "Hyros calls named Tax Scholarship 1 on 1 Meeting whose last-click source is a Meta (Facebook) ad, counted on the day Hyros created the call, Mountain time. meta_calls is the dashboard number; all_calls is every Tax Scholarship call that day, any source.",
-                "days": tax_scholarship_counts(hkey, wanted, TZ),
+                "definition": "Hyros calls named Tax Scholarship 1 on 1 Meeting whose last-click source is a Meta (Facebook) ad, counted on the day Hyros created the call, Mountain time. meta_calls is the dashboard number; all_calls is every Tax Scholarship call that day, any source; by_ad = meta_calls per last-click Meta ad id. Covers today and the 7 days before.",
+                # 8 days (today + the 7 before) so the dashboard's per-URL tracker can
+                # show Today, Yesterday and Last 7 days (Phil 2026-12-01).
+                "days": tax_scholarship_counts(hkey, {(today - timedelta(days=i)).isoformat() for i in range(8)}, TZ),
             }
         except Exception as e:
             payload["hyros_error"] = str(e)[:300]
