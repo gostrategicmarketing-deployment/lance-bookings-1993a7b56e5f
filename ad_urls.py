@@ -110,6 +110,9 @@ def lookup_ads(ids, token, state):
             d = graph("", {"ids": ",".join(ids[i:i + 50]), "fields": fields}, token)
         except RuntimeError as e:
             print("creative lookup stopped:", e, file=sys.stderr)
+            if "80004" in str(e) or "too many calls" in str(e).lower():
+                # Retrying every 5 min keeps the dev-tier block alive: back off an hour.
+                state["lookup_blocked_until"] = time.time() + 3600
             return
         for ad_id, v in d.items():
             c = v.get("creative") or {}
@@ -199,7 +202,11 @@ def main():
     if hyros_path and os.path.exists(hyros_path):
         for day in json.load(open(hyros_path)).get("days", {}).values():
             wanted.update(a for a in (day.get("by_ad") or {}) if a != "unknown")
-    lookup_ads(wanted - set(state["ads"]), token, state)
+    if time.time() >= state.get("lookup_blocked_until", 0):
+        lookup_ads(wanted - set(state["ads"]), token, state)
+    else:
+        print("creative lookup paused (rate limit) until",
+              datetime.fromtimestamp(state["lookup_blocked_until"], timezone.utc).isoformat(timespec="minutes"), file=sys.stderr)
     if ghl_key:
         try:
             ghl_observations(ghl_key, state)
