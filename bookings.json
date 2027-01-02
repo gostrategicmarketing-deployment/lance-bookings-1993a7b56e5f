@@ -1,0 +1,284 @@
+{
+  "generated_at": "2027-01-02T16:52:03+00:00",
+  "timezone": "America/Denver",
+  "calendar_ids": [
+    "OktfSo1igkPAh08dRHHP",
+    "jz4PWYKlNfHjOEj0p1p5"
+  ],
+  "calendars": {
+    "OktfSo1igkPAh08dRHHP": {
+      "name": "Tax Scholarship 1 on 1 Meeting",
+      "pages": []
+    },
+    "jz4PWYKlNfHjOEj0p1p5": {
+      "name": "Tax Scholarship 1 on 1 Meeting",
+      "pages": []
+    }
+  },
+  "calendar_notes": [
+    "could not read College Legetty page: HTTP Error 403: Forbidden",
+    "could not read Event Legetty page: HTTP Error 403: Forbidden",
+    "could not read Real Estate CFS page: HTTP Error 403: Forbidden"
+  ],
+  "definition": "Appointments on the calendars embedded in the Book-A-Call funnel pages (College Legetty /meta, Event Legetty /meta, Real Estate CFS home; read live each run, matched by calendar id, a calendar once seen keeps counting), counted on the day they were booked (dateAdded), deleted excluded, Google/YouTube/organic-search sources excluded from total (see other_sources), and only bookings whose last-touch page is a funnel page location (legetty.com, realestatecollegefundingsecrets.com) count; direct calendar-link bookings are excluded (see off_funnel). by_page = counted bookings per page.",
+  "days": {
+    "2027-01-01": {
+      "total": 11,
+      "status": {
+        "confirmed": 11
+      },
+      "source": {
+        "booking_widget": 11
+      },
+      "by_hour": {
+        "10": 1,
+        "15": 1,
+        "12": 1,
+        "11": 1,
+        "14": 1,
+        "19": 1,
+        "5": 2,
+        "21": 1,
+        "7": 1,
+        "1": 1
+      },
+      "by_calendar": {
+        "Tax Scholarship 1 on 1 Meeting": 11
+      },
+      "all_total": 13,
+      "other_sources": 2,
+      "by_page": {
+        "college.legetty.com/meta3": 8,
+        "college.legetty.com/meta2": 1,
+        "realestatecollegefundingsecrets.com/": 2
+      },
+      "other_by_page": {
+        "college.legetty.com/youtube3": 1,
+        "event.legetty.com/youtube": 1
+      },
+      "off_funnel": 0,
+      "off_funnel_by_page": {},
+      "contacts": 11
+    },
+    "2027-01-02": {
+      "total": 4,
+      "status": {
+        "confirmed": 4
+      },
+      "source": {
+        "booking_widget": 4
+      },
+      "by_hour": {
+        "2": 1,
+        "3": 1,
+        "0": 1,
+        "7": 1
+      },
+      "by_calendar": {
+        "Tax Scholarship 1 on 1 Meeting": 4
+      },
+      "all_total": 4,
+      "other_sources": 0,
+      "by_page": {
+        "college.legetty.com/meta3": 2,
+        "college.legetty.com/meta-page": 1,
+        "realestatecollegefundingsecrets.com/": 1
+      },
+      "other_by_page": {},
+      "off_funnel": 0,
+      "off_funnel_by_page": {},
+      "contacts": 4
+    }
+  },
+  "hyros": {
+    "definition": "Hyros calls named Tax Scholarship 1 on 1 Meeting whose last-click source is a Meta (Facebook) ad, counted on the day Hyros created the call, Mountain time. meta_calls is the dashboard number; all_calls is every Tax Scholarship call that day, any source; by_ad = meta_calls per last-click Meta ad id. Covers today and the 7 days before.",
+    "days": {
+      "2026-12-26": {
+        "meta_calls": 19,
+        "all_calls": 21,
+        "by_platform": {
+          "FACEBOOK": 19,
+          "GOOGLE_V2": 2
+        },
+        "by_state": {
+          "QUALIFIED": 15,
+          "NO_SHOW": 4,
+          "CANCELLED": 2
+        },
+        "by_ad": {
+          "52587844180583": 2,
+          "52592539504183": 1,
+          "52583915400783": 1,
+          "52579754633383": 11,
+          "52591953330383": 1,
+          "52591822261383": 1,
+          "52579754485983": 1,
+          "52552131681583": 1
+        }
+      },
+      "2026-12-27": {
+        "meta_calls": 27,
+        "all_calls": 33,
+        "by_platform": {
+          "FACEBOOK": 27,
+          "GOOGLE_V2": 5,
+          "none": 1
+        },
+        "by_state": {
+          "QUALIFIED": 21,
+          "NO_SHOW": 11,
+          "CANCELLED": 1
+        },
+        "by_ad": {
+          "52579754633383": 9,
+          "52585252017183": 1,
+          "52591198206783": 3,
+          "52591198259583": 1,
+          "52583915400783": 1,
+          "52592135986783": 2,
+          "52592135941183": 2,
+          "52591953327183": 1,
+          "52591953329383": 1,
+          "52579754485983": 2,
+          "52591953330383": 2,
+          "52587844180583": 1,
+          "52592539504183": 1
+        }
+      },
+      "2026-12-28": {
+        "meta_calls": 22,
+        "all_calls": 29,
+        "by_platform": {
+          "none": 1,
+          "FACEBOOK": 22,
+          "GOOGLE_V2": 5,
+          "GENERAL": 1
+        },
+        "by_state": {
+          "QUALIFIED": 24,
+          "NO_SHOW": 4,
+          "CANCELLED": 1
+        },
+        "by_ad": {
+          "52579754633383": 6,
+          "52591836312783": 2,
+          "52587844180583": 1,
+          "52591198206783": 3,
+          "52591822268983": 1,
+          "52591822270983": 1,
+          "52579754485983": 3,
+          "52591198344183": 2,
+          "52591953330383": 2,
+          "52592135941183": 1
+        }
+      },
+      "2026-12-29": {
+        "meta_calls": 16,
+        "all_calls": 19,
+        "by_platform": {
+          "none": 2,
+          "FACEBOOK": 16,
+          "GENERAL": 1
+        },
+        "by_state": {
+          "QUALIFIED": 17,
+          "NO_SHOW": 2
+        },
+        "by_ad": {
+          "52579754633383": 11,
+          "52591823252983": 1,
+          "52587844180583": 1,
+          "52591198284183": 1,
+          "52593169345783": 1,
+          "52591198206783": 1
+        }
+      },
+      "2026-12-30": {
+        "meta_calls": 22,
+        "all_calls": 23,
+        "by_platform": {
+          "FACEBOOK": 22,
+          "IG": 1
+        },
+        "by_state": {
+          "QUALIFIED": 17,
+          "NO_SHOW": 6
+        },
+        "by_ad": {
+          "52587844171783": 2,
+          "52593995029583": 1,
+          "52591953328983": 1,
+          "52593995011183": 1,
+          "52579754633383": 9,
+          "52591198258183": 1,
+          "52591198262583": 1,
+          "52591198284183": 1,
+          "52591953329183": 1,
+          "52593788314983": 1,
+          "52592135990983": 1,
+          "52590194852583": 1,
+          "52591198206783": 1
+        }
+      },
+      "2026-12-31": {
+        "meta_calls": 15,
+        "all_calls": 17,
+        "by_platform": {
+          "FACEBOOK": 15,
+          "GOOGLE_V2": 1,
+          "none": 1
+        },
+        "by_state": {
+          "QUALIFIED": 14,
+          "CANCELLED": 1,
+          "NO_SHOW": 2
+        },
+        "by_ad": {
+          "52579754633383": 7,
+          "52591822283983": 2,
+          "52593787495383": 1,
+          "52591953329383": 2,
+          "52591198206783": 2,
+          "52591953329183": 1
+        }
+      },
+      "2027-01-01": {
+        "meta_calls": 9,
+        "all_calls": 13,
+        "by_platform": {
+          "FACEBOOK": 9,
+          "GOOGLE_V2": 2,
+          "none": 2
+        },
+        "by_state": {
+          "QUALIFIED": 13
+        },
+        "by_ad": {
+          "52591198206783": 2,
+          "52591198284183": 1,
+          "52591953329383": 1,
+          "52594346531183": 2,
+          "52583914978583": 1,
+          "52591822283983": 1,
+          "52579754633383": 1
+        }
+      },
+      "2027-01-02": {
+        "meta_calls": 4,
+        "all_calls": 4,
+        "by_platform": {
+          "FACEBOOK": 4
+        },
+        "by_state": {
+          "QUALIFIED": 4
+        },
+        "by_ad": {
+          "52594347782983": 1,
+          "52591198342183": 1,
+          "52593788314983": 1,
+          "52591953329183": 1
+        }
+      }
+    }
+  }
+}
